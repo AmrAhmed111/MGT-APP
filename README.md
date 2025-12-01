@@ -57,3 +57,38 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## MGT-APP - Modern Management System
+
+A modern, robust management application built with Laravel 12 and Filament PHP 4.0, featuring comprehensive user authentication, role-based access control, and an elegant admin panel.
+
+## Features
+
+### Authentication & Security
+Laravel Authentication: Built-in user registration, login, and password reset
+
+-- Filament Shield: Advanced role-based access control (RBAC)
+-- Multi-role permission management
+-- Secure session handling
+-- Email verification system
+
+## Admin Panel (Filament 4.0)
+Modern & responsive dashboard
+
+-- Real-time form validation
+-- Advanced data tables with sorting/filtering
+-- Bulk actions and exports
+-- Dark/Light mode support
+-- Custom widgets and metrics
+-- Resource management interface
+
+## Technical Features
+Laravel 12: Latest Laravel features and improvements
+
+-- Filament 4.0: Cutting-edge admin panel framework
+-- Database migrations and seeders
+-- Eloquent ORM with relationships
+-- Queue system for background jobs
+-- Task scheduling capabilities
+
+<div align="center"> Made with ❤️ using Laravel & Filament PHP </div>
