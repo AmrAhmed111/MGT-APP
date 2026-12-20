@@ -1,92 +1,115 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MGT: client and project management panel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+An admin panel for a small agency or freelancer: clients, projects, tasks, categories and team accounts, with roles and permissions. Built on **Laravel 12** and **Filament 4**.
 
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-## MGT-APP - Modern Management System
-
-A modern, robust management application built with Laravel 12 and Filament PHP 4.0, featuring comprehensive user authentication, role-based access control, and an elegant admin panel.
+![stack](https://img.shields.io/badge/Laravel-12-FF2D20) ![stack](https://img.shields.io/badge/Filament-4-F59E0B) ![stack](https://img.shields.io/badge/PHP-8.2+-777BB4)
 
 ## Features
 
-### Authentication & Security
-Laravel Authentication: Built-in user registration, login, and password reset
+- **Clients**: name, email, phone, address, active or inactive status.
+- **Projects**: client, category, start and end dates, cover image, status (pending, on hold, in progress, completed, cancelled).
+- **Tasks**: project, category, assigned user, priority (low, medium, high), due date, image, status.
+- **Categories**: one table for both project and task categories, typed by an enum.
+- **Roles and permissions**: Filament Shield on top of a policy per model (Category, Client, Project, Task, User, Role).
+- **Dashboard widgets**: recent projects, recent tasks and a system overview.
+- **Audit columns**: every client, project and task records `created_by` and `updated_by`.
+- **Demo data**: factories and a seeder that generate 10 categories, clients, projects and tasks.
 
-- Filament Shield: Advanced role-based access control (RBAC)
-- Multi-role permission management
-- Secure session handling
-- Email verification system
+## Stack
 
-## Admin Panel (Filament 4.0)
-Modern & responsive dashboard
+| Layer | Choice |
+| --- | --- |
+| Framework | Laravel 12, PHP 8.2+ |
+| Admin UI | Filament 4 |
+| Permissions | bezhansalleh/filament-shield 4 |
+| Database | MySQL or SQLite |
+| Front-end build | Vite |
+| Tests | Pest |
 
-- Real-time form validation
-- Advanced data tables with sorting/filtering
-- Bulk actions and exports
-- Dark/Light mode support
-- Custom widgets and metrics
-- Resource management interface
+## Data model
 
-## Technical Features
-Laravel 12: Latest Laravel features and improvements
+| Table | Key columns |
+| --- | --- |
+| `clients` | name, email (unique), phone, address, status (active, in_active), created_by, updated_by |
+| `projects` | name, description, start_date, end_date, img, status, client_id, category_id, created_by, updated_by |
+| `tasks` | name, description, img, status, priority, due_date, assigned_user_id, project_id, category_id, created_by, updated_by |
+| `categories` | name, type (project, task), description |
+| `users` + Shield tables | accounts, roles, permissions |
 
-- Filament 4.0: Cutting-edge admin panel framework
-- Database migrations and seeders
-- Eloquent ORM with relationships
-- Queue system for background jobs
-- Task scheduling capabilities
+Projects and tasks share the same status enum: `pending`, `on_hold`, `in_progress`, `completed`, `cancelled`.
+
+## Getting started
+
+```bash
+git clone https://github.com/AmrAhmed111/MGT-APP.git
+cd MGT-APP
+```
+
+The repo ships a `setup` composer script that does the whole first run:
+
+```bash
+composer run setup
+```
+
+Or step by step:
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install && npm run build
+php artisan serve
+```
+
+Set the database in `.env` before migrating. MySQL:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=mgt
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+SQLite works too: create `database/database.sqlite` and set `DB_CONNECTION=sqlite`.
+
+## Create your login
+
+The seeder does not create a user (that line is commented out in `DatabaseSeeder`), so make one:
+
+```bash
+php artisan make:filament-user
+```
+
+Then open `http://127.0.0.1:8000/admin` and sign in. The `/` route redirects there.
+
+## Roles and permissions
+
+Policies are generated for each model and Shield stores roles and permissions in the `permission_tables` migration. If you add resources or models, rebuild the permission set:
+
+```bash
+php artisan shield:generate --all
+```
+
+## Project structure
+
+```
+app/
+  Filament/
+    Resources/     # Categories, Clients, Projects, Tasks, Users
+    Widgets/       # RecentProjects, RecentTasks, SystemOverView
+  Models/          # Category, Client, Project, Task, User
+  Policies/        # one policy per model
+  Providers/Filament/AdminPanelProvider.php   # panel id "admin", path /admin
+database/
+  migrations/      # clients, projects, tasks, categories, permission tables
+  seeders/DatabaseSeeder.php
+```
+
+## Next steps
+
+- Task board view (drag between statuses) on top of the current table lists.
+- Client portal so a client can follow their own project without seeing the panel.
+- Activity log for the audit columns instead of only the last editor.
